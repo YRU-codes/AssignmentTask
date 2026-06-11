@@ -1,64 +1,62 @@
-import React from 'react';
-import { BsSearch, BsInfoCircle, BsGear, BsThreeDots, BsPlusLg } from 'react-icons/bs';
+import React from "react";
+import {
+  BsSearch,
+  BsInfoCircle,
+  BsGear,
+  BsThreeDots,
+  BsPlusLg,
+} from "react-icons/bs";
 
-const SearchBar = ({ onMenuClick, searchQuery, setSearchQuery }) => {
-    return (
-        <header className="h-[72px] flex items-center justify-between px-4 sm:px-8 border-b border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark z-10 shrink-0">
-            <div className="flex items-center flex-1 gap-12">
-                <div className="flex items-center gap-4">
-                    <label className="text-[20px] lg:text-[24px] font-bold whitespace-nowrap">Contacts</label>
-                </div>
+const SearchBar = ({ searchQuery, setSearchQuery }) => {
+  return (
+    <header className="h-[65px] flex items-center justify-between px-6  bg-sidebar-light dark:bg-gradient-to-r dark:from-[#03152d] dark:via-[#051d3d] dark:to-[#03142c] border-b border-border-light dark:border-[#0b2b54]">
+      {/* Left side */}
+      <div className="flex items-center gap-6 flex-1">
+        <h1 className="text-[14px] font-bold text-text-primary-light dark:text-[#bed1e8] whitespace-nowrap">
+          Contacts
+        </h1>
 
-                <div className="relative w-full max-w-xl group hidden md:block">
-                    <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
-                        <BsSearch size={16} />
-                    </div>
-                    <input
-                        type="text"
-                        placeholder="Search Contacts..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full h-11 pl-12 pr-16 rounded-full bg-sidebar-light/50 dark:bg-sidebar-dark/50 border border-border-light dark:border-border-dark focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all text-sm glass"
-                    />
-                    <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded border border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark bg-white/5">
-                            Ctrl K
-                        </span>
-                    </div>
-                </div>
-            </div>
+        {/* Search Input with Shadow Effect */}
+        <div className="relative w-full max-w-[380px]">
+          <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
+            <BsSearch size={13} className="text-text-secondary-light dark:text-text-secondary-dark" />
+          </div>
+          <input
+            type="text"
+            placeholder="Search Contacts..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full h-[34px] pl-10 pr-16 rounded-full bg-background-light dark:bg-[#072144]/60 border border-border-light dark:border-[#1b4b84] 
+            shadow-sm dark:shadow-[0_0_10px_rgba(34,87,150,0.4)] focus:shadow-md dark:focus:shadow-[0_0_12px_rgba(34,87,150,0.4)] 
+            focus:outline-none focus:border-accent dark:focus:border-[#225796] transition-all text-xs text-text-primary-light dark:text-[#d1dceb] placeholder-text-secondary-light dark:placeholder-[#bed1e8] font-semibold"
+          />
+          <div className="absolute inset-y-0 right-3.5 flex items-center pointer-events-none">
+            <span className="text-[10px] font-medium text-text-secondary-light dark:text-[#bed1e8]">
+              Ctrl K
+            </span>
+          </div>
+        </div>
+      </div>
 
-            <div className="flex items-center gap-2 lg:gap-4">
-                <div className="hidden lg:flex items-center gap-1 text-text-secondary-light dark:text-text-secondary-dark mr-4">
-                    <button className="p-2 hover:bg-active-light dark:hover:bg-active-dark rounded-full transition-all">
-                        <BsInfoCircle size={20} />
-                    </button>
-                    <button className="p-2 hover:bg-active-light dark:hover:bg-active-dark rounded-full transition-all">
-                        <BsGear size={20} />
-                    </button>
-                    <button className="p-2 hover:bg-active-light dark:hover:bg-active-dark rounded-full transition-all">
-                        <BsThreeDots size={20} />
-                    </button>
-                </div>
+      {/* Right side */}
+      <div className="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
+        <button className="p-1.5 hover:bg-hover-light dark:hover:bg-[#0d2d57] text-text-secondary-light dark:text-text-secondary-dark rounded-full transition-colors">
+          <BsInfoCircle size={18} />
+        </button>
+        <button className="p-1.5 hover:bg-hover-light dark:hover:bg-[#0d2d57] text-text-secondary-light dark:text-text-secondary-dark rounded-full transition-colors">
+          <BsGear size={18} />
+        </button>
+        <button className="p-1.5 hover:bg-hover-light dark:hover:bg-[#0d2d57] text-text-secondary-light dark:text-text-secondary-dark rounded-full transition-colors">
+          <BsThreeDots size={18} />
+        </button>
 
-                <div className="lg:hidden flex items-center mr-2">
-                    <button className="p-2 text-text-secondary-light dark:text-text-secondary-dark hover:bg-active-light dark:hover:bg-active-dark rounded-full transition-all">
-                        <BsThreeDots size={24} />
-                    </button>
-                </div>
-
-                <button className="flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-4 lg:px-6 py-2 lg:py-2.5 rounded-xl lg:rounded-full text-sm font-semibold transition-all shadow-lg shadow-accent/25 shrink-0">
-                    <BsPlusLg size={14} />
-                    <span className="hidden sm:inline">Create Contact</span>
-                    <span className="sm:hidden">Create</span>
-                </button>
-
-                <div className="w-10 h-10 rounded-full overflow-hidden border border-border-light dark:border-border-dark cursor-pointer shadow-md shrink-0 hidden lg:block">
-                    <img src="https://i.pravatar.cc/150?u=me" alt="User" className="w-full h-full object-cover" />
-                </div>
-            </div>
-        </header>
-    );
+        <button className="ml-2 flex items-center gap-1.5 bg-transparent hover:bg-hover-light dark:hover:bg-[#0e3465] text-accent dark:text-[#4d97ff] border border-border-light dark:border-[#1b4b84] px-4 h-[34px] rounded-full text-xs font-medium transition-all shadow-sm">
+          <BsPlusLg size={11} />
+          Create Contact
+        </button>
+      </div>
+    </header>
+  );
 };
 
 export default SearchBar;

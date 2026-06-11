@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import SidebarIcons from './components/SidebarIcons';
 import ContactsMenu from './components/ContactsMenu';
-import SearchBar from './components/SearchBar';
+import SearchBar  from './components/SearchBar';
 import ContactList from './components/ContactList';
 import ContactDetails from './components/ContactDetails';
 import RightSidebar from './components/RightSidebar';

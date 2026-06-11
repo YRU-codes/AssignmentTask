@@ -17,7 +17,7 @@ const RightSidebar = () => {
                 <button className="hover:text-accent transition-colors"><BsSearch size={22} /></button>
                 <button className="hover:text-accent transition-colors relative">
                     <BsBell size={22} />
-                    <div className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border border-background-dark"></div>
+                    <div className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border border-background-light dark:border-background-dark"></div>
                 </button>
                 <button className="hover:text-accent transition-colors"><BsCheckCircle size={22} /></button>
                 <ThemeToggle />

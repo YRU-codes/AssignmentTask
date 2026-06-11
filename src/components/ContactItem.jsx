@@ -29,10 +29,10 @@ const ContactItem = ({ contact, isActive, onClick }) => {
             </div>
 
             <div className="flex-1 min-w-0">
-                <h4 className={`text-[15px] font-semibold truncate ${isActive ? 'text-text-primary-light dark:text-text-primary-dark' : 'text-text-primary-light dark:text-text-primary-dark opacity-90'}`}>
+                <h4 className={`text-[13px] font- truncate ${isActive ? 'text-text-primary-light dark:text-text-primary-dark' : 'text-text-primary-light dark:text-text-primary-dark opacity-90'}`}>
                     {contact.name}
                 </h4>
-                <p className="text-[13px] text-text-secondary-light dark:text-text-secondary-dark truncate">
+                <p className="text-[10px] text-text-secondary-light dark:text-text-secondary-dark truncate">
                     {contact.email}
                 </p>
             </div>
